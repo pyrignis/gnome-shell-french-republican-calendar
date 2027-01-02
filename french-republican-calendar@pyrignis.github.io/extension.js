@@ -2,6 +2,7 @@ import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import GObject from 'gi://GObject';
 import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -493,14 +494,15 @@ const FrenchRepublicanCalendarTopMenu = GObject.registerClass(
             this._offsetButton = new St.Button({ style_class: 'calendar-offset',
                                                  y_expand: true,
                                                  x_expand: true,
-                                                 x_align: Clutter.ActorAlign.START,
+                                                 x_align: Clutter.ActorAlign.FILL,
                                                  y_align: Clutter.ActorAlign.CENTER,
                                                  can_focus: true });
             this.offsetlabel = new St.Label({text: 'test',
                                              y_expand: true,
                                              x_expand: true,
-                                             x_align: Clutter.ActorAlign.START,
+                                             x_align: Clutter.ActorAlign.FILL,
                                              y_align: Clutter.ActorAlign.CENTER });
+            this.offsetlabel.clutter_text.set_ellipsize(Pango.EllipsizeMode.NONE); // never truncate silently (issue #28 point 3)
             this._offsetButton.set_child(this.offsetlabel);
             this._offsetButton.disconnector = this._offsetButton.connect('clicked', this.changeOffsetToday.bind(this));
             this._offsetitem.add_child(this._offsetButton);
@@ -517,7 +519,6 @@ const FrenchRepublicanCalendarTopMenu = GObject.registerClass(
             this.menu.addMenuItem(this._offsetitem);
 
             this.update();
-            this._setStableMenuWidth();
         }
 
         // Issue #28 follow-up: the menu width is fixed ONCE at enable, sized to
@@ -554,12 +555,23 @@ const FrenchRepublicanCalendarTopMenu = GObject.registerClass(
             };
         }
         _setStableMenuWidth() {
+            // Called from enable(), ON STAGE (after addToStatusArea): the theme
+            // context (scale, fonts) is the real one, unlike in _init() where
+            // off-stage measurements do not match the on-stage reality.
             const maxes = this._longestMenuTexts();
-            for (const k of [ 'longdate', 'longdateb', 'julian', 'iso', 'offset' ]) {
+            const keys = [ 'longdate', 'longdateb', 'julian', 'iso', 'offset' ];
+            // Measure with honest natural widths: with ellipsize END, a label
+            // that was allocated small can report a reduced natural width.
+            for (const k of keys) {
+                this[k + 'label'].clutter_text.set_ellipsize(Pango.EllipsizeMode.NONE);
                 this[k + 'label'].clutter_text.set_markup(maxes[k]);
             }
             const w = this.menu.actor.get_preferred_width(-1)[1];
             this.update(); // restore the real texts
+            // offsetlabel keeps NONE (set in _init): it must never truncate
+            // silently. The PopupMenuItem labels get their default back.
+            for (const k of [ 'longdate', 'longdateb', 'julian', 'iso' ])
+                this[k + 'label'].clutter_text.set_ellipsize(Pango.EllipsizeMode.END);
             this.menu.actor.set_width(w);
         }
         changeOffset(value,relative) {
@@ -724,6 +736,7 @@ export default class FrenchRepublicanCalendarExtension extends Extension {
         if ('apps-menu' in Main.panel.statusArea)
             pos = 2;
         Main.panel.addToStatusArea('french-republican-calendar-pyrignis-menu', indicator, pos, 'center');
+        indicator._setStableMenuWidth(); // on-stage: real scale/fonts (issue #28 point 3)
         _scheduleNextMidnight();
     }
 
