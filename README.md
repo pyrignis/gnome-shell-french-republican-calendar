@@ -1,6 +1,6 @@
 # French Republican Calendar (pyrignis)
 
-This is an independent fork of **French Republican Calendar** by **Jean-Christophe Dubacq**, using GNOME 45+ APIs and validated in real GNOME Shell on 45.10, 46.10, 47.10, 48.8, 49.10, 50.7 and 51.2 (strict runs 2027-01-01/02, issue #24). The original astronomical calculation method is retained.
+This is an independent fork of **French Republican Calendar** by **Jean-Christophe Dubacq**, using GNOME 45+ APIs and validated in real GNOME Shell on 45.10, 46.10, 47.10, 48.8, 49.10, 50.7 and 51.2. The original astronomical calculation method is retained.
 
 - Fork and issue tracker: https://github.com/pyrignis/gnome-shell-french-republican-calendar
 - Original source: https://github.com/jcdubacq/gnome-shell
@@ -20,5 +20,3 @@ It also displays (when clicked) details such as the name of the day and the aspe
 ## Credits
 
 The astronomical computation routines come from [fourmilab](https://www.fourmilab.ch/documents/calendar/) (public domain), as in the original extension by Jean-Christophe Dubacq.
-
-Maintainers: see [DEVELOPMENT.md](DEVELOPMENT.md) for local development and [PUBLISHING.md](PUBLISHING.md) for the extensions.gnome.org submission procedure.

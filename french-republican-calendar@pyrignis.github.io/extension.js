@@ -502,7 +502,7 @@ const FrenchRepublicanCalendarTopMenu = GObject.registerClass(
                                              x_expand: true,
                                              x_align: Clutter.ActorAlign.FILL,
                                              y_align: Clutter.ActorAlign.CENTER });
-            this.offsetlabel.clutter_text.set_ellipsize(Pango.EllipsizeMode.NONE); // never truncate silently (issue #28 point 3)
+            this.offsetlabel.clutter_text.set_ellipsize(Pango.EllipsizeMode.NONE); // never truncate silently
             this._offsetButton.set_child(this.offsetlabel);
             this._offsetButton.disconnector = this._offsetButton.connect('clicked', this.changeOffsetToday.bind(this));
             this._offsetitem.add_child(this._offsetButton);
@@ -521,7 +521,7 @@ const FrenchRepublicanCalendarTopMenu = GObject.registerClass(
             this.update();
         }
 
-        // Issue #28 follow-up: the menu width is fixed ONCE at enable, sized to
+        // The menu width is fixed ONCE at enable, sized to
         // the longest POSSIBLE content, so the offset buttons never move between
         // clicks (pure natural sizing made the width follow the current date
         // text and the buttons shifted under the cursor). Pragmatic bounds,
@@ -736,7 +736,7 @@ export default class FrenchRepublicanCalendarExtension extends Extension {
         if ('apps-menu' in Main.panel.statusArea)
             pos = 2;
         Main.panel.addToStatusArea('french-republican-calendar-pyrignis-menu', indicator, pos, 'center');
-        indicator._setStableMenuWidth(); // on-stage: real scale/fonts (issue #28 point 3)
+        indicator._setStableMenuWidth(); // on-stage: real scale/fonts
         _scheduleNextMidnight();
     }
 

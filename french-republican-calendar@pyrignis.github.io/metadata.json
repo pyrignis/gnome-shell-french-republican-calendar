@@ -1,7 +1,7 @@
 {
   "uuid": "french-republican-calendar@pyrignis.github.io",
   "name": "French Republican Calendar (pyrignis)",
-  "description": "Displays the French Republican Calendar in the top panel.\n\nIndependent fork of French Republican Calendar by Jean-Christophe Dubacq, using GNOME 45+ APIs and validated in real GNOME Shell on 45.10, 46.10, 47.10, 48.8, 49.10, 50.7 and 51.2 (strict runs 2027-01-01/02, issue #24).",
+  "description": "Displays the French Republican Calendar in the top panel.\n\nIndependent fork of French Republican Calendar by Jean-Christophe Dubacq, using GNOME 45+ APIs and validated in real GNOME Shell on 45.10, 46.10, 47.10, 48.8, 49.10, 50.7 and 51.2.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "url": "https://github.com/pyrignis/gnome-shell-french-republican-calendar",
   "gettext-domain": "french-republican-calendar@pyrignis.github.io"

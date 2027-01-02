@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build the extension archive only. Archive validation, the Shexli gate and
-# all tests live in the parent harness workspace (phase E4b, parent issue #7):
+# all tests live in the parent harness workspace:
 # this script stages the runtime directory, compiles the catalogs and packs.
 set -eu
 
