@@ -21,4 +21,4 @@ It also displays (when clicked) details such as the name of the day and the aspe
 
 The astronomical computation routines come from [fourmilab](https://www.fourmilab.ch/documents/calendar/) (public domain), as in the original extension by Jean-Christophe Dubacq.
 
-Maintainers: see [DEVELOPMENT.md](DEVELOPMENT.md) for local development and [PUBLISHING.md](PUBLISHING.md) for the extensions.gnome.org submission procedure.
+Maintainers: development, testing and release documentation lives in the private parent workspace `pyrignis/gnome-shell-extensions` (`docs/DEVELOPMENT.md` and `docs/PUBLISHING.md`); this repository keeps only the user-facing documentation.

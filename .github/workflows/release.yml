@@ -6,8 +6,11 @@ name: Release
 # submodule and runs its CI on the pinned SHA. This workflow only builds the
 # archive from the tagged commit and attaches it to a GitHub release.
 #
-# Pre-tag checklist (mandatory, see PUBLISHING.md): only tag a SHA whose
-# parent gitlink is up to date AND whose parent CI is green on that SHA.
+# Pre-tag checklist (mandatory; full version in docs/PUBLISHING.md of the
+# private parent workspace pyrignis/gnome-shell-extensions, migrated
+# 2027-01-02): only tag a SHA whose (1) parent gitlink pins exactly this
+# SHA, (2) parent CI is green on this SHA, and (3) the required real-Shell
+# validation has been performed on this SHA.
 # The archive rebuilt here has content identical to the parent-validated
 # archive, but bytes may differ (ZIP entry order differs between packaging
 # paths) — validation is by content, never byte-for-byte reproducibility.
